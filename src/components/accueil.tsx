@@ -1,4 +1,5 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
+import { couleurTechno, LogoTechno } from "@/components/logo-techno";
 
 const CONTENEUR = "mx-auto max-w-[1200px] scroll-mt-4 px-6";
 
@@ -46,13 +47,20 @@ export function Competences() {
   return (
     <section id="competences" className={`${CONTENEUR} pb-24`}>
       <Etiquette>compétences</Etiquette>
-      <div className="mt-8 grid grid-cols-[repeat(auto-fit,minmax(150px,1fr))] gap-x-8 gap-y-10 border-t border-line pt-8">
+      <div className="mt-8 grid gap-x-10 gap-y-10 border-t border-line pt-8 md:grid-cols-2">
         {COMPETENCES.map((c) => (
-          <div key={c.groupe} className="reveal flex flex-col gap-3">
+          <div key={c.groupe} className="reveal flex flex-col gap-4">
             <h3 className="text-xl font-medium">{c.groupe}</h3>
-            <ul className="flex flex-col gap-1.5 text-[15px] text-muted">
+            <ul className="grid grid-cols-[repeat(auto-fill,minmax(140px,1fr))] gap-2">
               {c.outils.map((o) => (
-                <li key={o}>{o}</li>
+                <li
+                  key={o}
+                  className="flex items-center gap-3 rounded-xl border border-transparent bg-line px-3.5 py-3 text-[15px] leading-tight text-white/85 transition-colors hover:border-(--marque)"
+                  style={{ "--marque": couleurTechno(o) } as CSSProperties}
+                >
+                  <LogoTechno nom={o} />
+                  {o}
+                </li>
               ))}
             </ul>
           </div>

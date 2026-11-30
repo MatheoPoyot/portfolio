@@ -70,10 +70,11 @@ export default function CV() {
                     <span className="font-mono text-[8pt] text-black/60">{e.dates}</span>
                   </p>
                   <p className="text-black/70">{e.lieu}</p>
-                  <p>
-                    Cours en ligne interactifs sur Enasis, la plateforme Moodle de formation des sapeurs-pompiers, avec
-                    le responsable de la plateforme.
-                  </p>
+                  <ul className="list-disc pl-4">
+                    {e.details.map((d) => (
+                      <li key={d}>{d}</li>
+                    ))}
+                  </ul>
                 </div>
               ))}
             </Rubrique>

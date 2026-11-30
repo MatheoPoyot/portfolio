@@ -71,9 +71,34 @@ export function Competences() {
 }
 
 export const PARCOURS = [
-  { type: "formation", dates: "2021 – 2024", titre: "Bac général, spécialité NSI", lieu: "Numérique et sciences informatiques" },
-  { type: "formation", dates: "2024 – 2027", titre: "BUT MMI", lieu: "IUT de Troyes" },
-  { type: "experience", dates: "depuis 2025", titre: "Développeur multimédia en alternance", lieu: "SDIS de la Marne, direction départementale" },
+  {
+    type: "formation",
+    dates: "2021 – 2024",
+    titre: "Bac général",
+    lieu: "Spécialités NSI et mathématiques",
+    details: ["Python et algorithmique", "Bases de données et SQL"],
+  },
+  {
+    type: "formation",
+    dates: "2024 – 2027",
+    titre: "BUT MMI",
+    lieu: "IUT de Troyes, parcours développement web et dispositifs interactifs",
+    details: ["Front, back et design d'interface", "Audiovisuel et communication", "Projets en équipe (SAÉ), dont UniFolio"],
+    enCours: true,
+  },
+  {
+    type: "experience",
+    dates: "depuis sept. 2025",
+    titre: "Développeur multimédia en alternance",
+    lieu: "SDIS de la Marne, direction départementale",
+    details: [
+      "Cours interactifs sur Enasis, la plateforme Moodle de formation",
+      "Vidéos et visuels pour les formations",
+      "Administration de Moodle",
+      "Outils et sites internes",
+    ],
+    enCours: true,
+  },
 ];
 
 export function Parcours() {
@@ -83,10 +108,26 @@ export function Parcours() {
       <ol className="mt-8 grid gap-8 md:grid-cols-3 md:gap-6">
         {PARCOURS.map((p) => (
           <li key={p.titre} className="reveal relative flex flex-col gap-2 border-l border-line pl-6 md:border-t md:border-l-0 md:pt-6 md:pl-0">
-            <span aria-hidden="true" className="absolute top-1 -left-[5px] size-2.5 rounded-full bg-accent md:-top-[5px] md:left-0" />
-            <span className="font-mono text-[13px] text-accent">{p.dates}</span>
+            <span
+              aria-hidden="true"
+              className={`absolute top-1 -left-[5px] size-2.5 rounded-full bg-accent md:-top-[5px] md:left-0 ${p.enCours ? "animate-beacon" : ""}`}
+            />
+            <span className="font-mono text-[13px] text-accent">
+              {p.dates}
+              {p.enCours && <span className="text-muted"> · en cours</span>}
+            </span>
             <h3 className="text-xl font-medium">{p.titre}</h3>
             <p className="text-[15px] text-muted">{p.lieu}</p>
+            <ul className="mt-2 flex flex-col gap-1.5 text-[14px] leading-snug text-white/70">
+              {p.details.map((d) => (
+                <li key={d} className="flex gap-2">
+                  <span aria-hidden="true" className="text-accent">
+                    –
+                  </span>
+                  {d}
+                </li>
+              ))}
+            </ul>
           </li>
         ))}
       </ol>

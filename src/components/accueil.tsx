@@ -37,10 +37,11 @@ export function Methode() {
 }
 
 export const COMPETENCES = [
-  { groupe: "Front", outils: ["HTML", "CSS", "JavaScript", "TypeScript", "React", "Next.js", "Tailwind"] },
+  { groupe: "Front", outils: ["HTML", "CSS", "JavaScript", "TypeScript", "React", "Next.js", "Vue.js", "Nuxt", "Tailwind"] },
   { groupe: "Back", outils: ["PHP", "Symfony", "API Platform", "Node.js", "Express", "PostgreSQL", "SQLite"] },
-  { groupe: "Design", outils: ["Photoshop", "Illustrator", "Premiere Pro", "UX pédagogique"] },
-  { groupe: "Outils et IA", outils: ["Claude", "Git et GitHub", "Docker", "Nginx", "Moodle"] },
+  { groupe: "Design", outils: ["Figma", "Photoshop", "Illustrator", "Premiere Pro"] },
+  { groupe: "Notions de DevOps", outils: ["Docker", "Nginx", "Apache", "GitHub Actions", "Linux"] },
+  { groupe: "Outils et IA", outils: ["Claude", "Git et GitHub", "Moodle"] },
 ];
 
 export function Competences() {

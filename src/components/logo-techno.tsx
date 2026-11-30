@@ -1,16 +1,21 @@
 import type { SimpleIcon } from "simple-icons";
 import {
+  siApache,
   siClaude,
   siCss,
   siDocker,
   siExpress,
+  siFigma,
   siGithub,
+  siGithubactions,
   siHtml5,
   siJavascript,
+  siLinux,
   siMoodle,
   siNextdotjs,
   siNginx,
   siNodedotjs,
+  siNuxt,
   siPhp,
   siPostgresql,
   siReact,
@@ -18,6 +23,7 @@ import {
   siSymfony,
   siTailwindcss,
   siTypescript,
+  siVuedotjs,
 } from "simple-icons";
 
 const LOGOS: Record<string, SimpleIcon> = {
@@ -27,6 +33,8 @@ const LOGOS: Record<string, SimpleIcon> = {
   TypeScript: siTypescript,
   React: siReact,
   "Next.js": siNextdotjs,
+  "Vue.js": siVuedotjs,
+  Nuxt: siNuxt,
   Tailwind: siTailwindcss,
   PHP: siPhp,
   Symfony: siSymfony,
@@ -38,6 +46,10 @@ const LOGOS: Record<string, SimpleIcon> = {
   "Git et GitHub": siGithub,
   Docker: siDocker,
   Nginx: siNginx,
+  Apache: siApache,
+  "GitHub Actions": siGithubactions,
+  Linux: siLinux,
+  Figma: siFigma,
   Moodle: siMoodle,
 };
 
@@ -47,7 +59,6 @@ const PASTILLES: Record<string, { lettres: string; hex: string }> = {
   Illustrator: { lettres: "Ai", hex: "FF9A00" },
   "Premiere Pro": { lettres: "Pr", hex: "9999FF" },
   "API Platform": { lettres: "AP", hex: "38A9B4" },
-  "UX pédagogique": { lettres: "UX", hex: "00FF77" },
 };
 
 const TUILE = "22282B"; // var(--color-line)

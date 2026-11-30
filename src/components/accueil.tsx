@@ -1,5 +1,7 @@
+import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import { couleurTechno, LogoTechno } from "@/components/logo-techno";
+import { PROJETS } from "@/content/projets";
 
 const CONTENEUR = "mx-auto max-w-[1200px] scroll-mt-4 px-6";
 
@@ -136,23 +138,60 @@ export function Parcours() {
   );
 }
 
+// Chaque chiffre est vérifiable dans l'étude de cas liée (ou dans ce dépôt pour le dernier).
+const CHIFFRES = [
+  { chiffre: "6 lots", libelle: "livrés en 6 jours, testés un par un", slug: "kaboom" },
+  { chiffre: "70+", libelle: "tests automatiques sur l'API", slug: "unifolio" },
+  { chiffre: "20+", libelle: "problèmes de sécurité corrigés avant la mise en ligne", slug: "seconde-classe" },
+  { chiffre: "100", libelle: "en accessibilité sur ce site (Lighthouse)", slug: null },
+];
+
 export function APropos() {
   return (
     <section id="a-propos" className={`${CONTENEUR} pb-24`}>
       <Etiquette>à propos</Etiquette>
       <div className="reveal mt-8 grid gap-6 border-t border-line pt-8 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
-        <p className="text-[26px] leading-snug font-medium">Design et code, dans le même cerveau.</p>
-        <div className="flex max-w-[620px] flex-col gap-4 text-[17px] leading-relaxed text-muted">
-          <p>
-            MMI m&apos;a appris à passer d&apos;une maquette Photoshop à une API Symfony sans changer de casquette. Je
-            fais attention à ce que le visiteur ressent autant qu&apos;à ce que le serveur renvoie.
-          </p>
-          <p>
-            Hors du code : la photo, les voyages et les jeux vidéo. Games est d&apos;ailleurs né de nos soirées entre
-            potes.
-          </p>
-        </div>
+        <p className="text-[26px] leading-snug font-medium">Un plan validé, des petites étapes, tout vérifié.</p>
+        <p className="max-w-[620px] text-[17px] leading-relaxed text-muted">
+          J&apos;ai commencé à coder au lycée, en spécialité NSI. Aujourd&apos;hui, je ne code rien sans un plan validé, je
+          livre par petites étapes (une branche, une revue et des tests automatiques à chaque fois), et je vérifie
+          l&apos;accessibilité et la sécurité avant la mise en ligne. En SAÉ, je suis aussi le seul contact du client :
+          je transforme ses besoins en tâches pour l&apos;équipe.
+        </p>
       </div>
+      <ul className="reveal mt-12 grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4">
+        {CHIFFRES.map((c) => {
+          const projet = PROJETS.find((p) => p.slug === c.slug);
+          const contenu = (
+            <>
+              <span
+                className="text-[clamp(2rem,4vw,3rem)] leading-none font-medium tracking-[-0.03em]"
+                style={{ color: projet?.couleurs.teinte ?? "var(--color-accent)" }}
+              >
+                {c.chiffre}
+              </span>
+              <span className="text-[15px] leading-snug text-muted">{c.libelle}</span>
+              <span className="font-mono text-[12px] text-muted transition-colors group-hover:text-white">
+                {projet ? projet.titre : "ce site"} ↗
+              </span>
+            </>
+          );
+          const classes = "group flex h-full flex-col gap-2 border-t border-line pt-4";
+          return (
+            <li key={c.chiffre}>
+              {projet ? (
+                <Link href={`/projets/${projet.slug}/`} className={classes}>
+                  {contenu}
+                </Link>
+              ) : (
+                <a href="https://github.com/MatheoPoyot/portfolio" className={classes}>
+                  {contenu}
+                </a>
+              )}
+            </li>
+          );
+        })}
+      </ul>
     </section>
   );
 }

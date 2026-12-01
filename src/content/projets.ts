@@ -179,6 +179,8 @@ export const PROJETS: Projet[] = [
     stack: ["Node.js", "Socket.IO", "React", "Vite"],
     couleurs: { fond: "#F472B6", texte: "#1A1033", teinte: "#F472B6" },
     visuel: { src: "/projets/games.webp", format: "mobile", fondMobile: "#0E1022" },
+    demo: "https://games.matheopoyot.fr",
+    code: "https://github.com/MatheoPoyot/games",
     etude: {
       contexte:
         "Des jeux d'ambiance pour nos soirées entre potes, sans alcool : on compte des points, avec un classement sur toute la soirée. On joue sur un seul téléphone qu'on se passe, ou chacun sur le sien.",

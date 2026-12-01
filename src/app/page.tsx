@@ -3,7 +3,8 @@ import path from "node:path";
 import Image from "next/image";
 import { APropos, Competences, Contact, Methode, Parcours } from "@/components/accueil";
 import { Projets } from "@/components/projets";
-import { Ticker } from "@/components/ticker";
+import { Etiquette } from "@/components/accueil";
+import { Terminal } from "@/components/terminal";
 
 // Checked at build time (static export): drop public/photo.jpg and rebuild to show the portrait.
 const hasPhoto = fs.existsSync(path.join(process.cwd(), "public/photo.jpg"));
@@ -71,7 +72,20 @@ export default function Home() {
         </figure>
       </section>
 
-      <Ticker />
+      <section className="border-y border-line">
+        <div className="mx-auto grid max-w-[1200px] items-center gap-8 px-6 py-16 md:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)]">
+          <div className="flex flex-col gap-3">
+            <Etiquette>ma boucle de travail</Etiquette>
+            <p className="text-[clamp(1.75rem,3vw,2.25rem)] leading-tight font-medium tracking-[-0.02em]">
+              L&apos;IA propose. <span className="text-accent">Je relis, je teste, je mesure.</span>
+            </p>
+            <p className="text-[15px] leading-relaxed text-muted">
+              Chaque modification passe par la même boucle avant d&apos;être mise en ligne.
+            </p>
+          </div>
+          <Terminal />
+        </div>
+      </section>
       <Projets />
       <Methode />
       <Competences />

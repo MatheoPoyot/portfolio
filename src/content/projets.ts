@@ -178,7 +178,9 @@ export const PROJETS: Projet[] = [
       "Des jeux d'ambiance sans alcool pour les soirées entre potes : un seul téléphone qu'on se passe, ou chacun le sien avec un code de salle. Un joueur qui perd le réseau retrouve sa place.",
     stack: ["Node.js", "Socket.IO", "React", "Vite"],
     couleurs: { fond: "#F472B6", texte: "#1A1033", teinte: "#F472B6" },
-    visuel: { src: "/projets/games.webp", format: "mobile", fondMobile: "#0E1022" },
+    visuel: { src: "/projets/games.webp", format: "ordi" },
+    demo: "https://games.matheopoyot.fr",
+    code: "https://github.com/MatheoPoyot/games",
     etude: {
       contexte:
         "Des jeux d'ambiance pour nos soirées entre potes, sans alcool : on compte des points, avec un classement sur toute la soirée. On joue sur un seul téléphone qu'on se passe, ou chacun sur le sien.",

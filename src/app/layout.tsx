@@ -74,10 +74,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               code source sur github ↗
             </a>
           </p>
-          <p className="flex flex-wrap justify-between gap-x-6 gap-y-2">
-            <span>© 2026 Mathéo Poyot</span>
-            <span>Next.js · Tailwind · construit avec Claude, relu ligne par ligne</span>
-          </p>
+          <p>© 2026 Mathéo Poyot</p>
         </footer>
       </body>
     </html>

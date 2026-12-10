@@ -18,7 +18,3 @@ npm run dev      # développement sur http://localhost:3000
 npm run lint
 npm run build    # génère le site statique dans out/
 ```
-
-## Photo du hero
-
-Déposer `public/photo.jpg` (portrait 4:5) puis relancer `npm run build` : la photo remplace l'emplacement vide.

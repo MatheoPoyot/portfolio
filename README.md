@@ -18,3 +18,11 @@ npm run dev      # développement sur http://localhost:3000
 npm run lint
 npm run build    # génère le site statique dans out/
 ```
+
+## Mise en ligne
+
+Site statique servi par Nginx sur le VPS (`/var/www/portfolio`, configuration dans `deploy/portfolio.nginx`).
+
+```bash
+./deploy/deploy.sh   # build puis copie de out/ sur le serveur
+```

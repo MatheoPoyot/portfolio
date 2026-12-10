@@ -100,20 +100,22 @@ export default async function EtudeDeCas({ params }: PageProps<"/projets/[slug]"
           <h3 className="mb-2 text-2xl font-medium text-white">{etude.defi.titre}</h3>
           <p>{etude.defi.texte}</p>
         </Bloc>
-        <Bloc label="part de l'IA">
-          <dl className="flex flex-col gap-5 rounded-2xl border border-(--teinte)/40 p-6">
-            {[
-              ["l'IA a fait", etude.ia.fait],
-              ["j'ai décidé", etude.ia.decide],
-              ["corrigé en route", etude.ia.corrige],
-            ].map(([terme, texte]) => (
-              <div key={terme}>
-                <dt className="font-mono text-[13px] text-(--teinte)">{terme}</dt>
-                <dd className="mt-1">{texte}</dd>
-              </div>
-            ))}
-          </dl>
-        </Bloc>
+        {etude.ia && (
+          <Bloc label="part de l'IA">
+            <dl className="flex flex-col gap-5 rounded-2xl border border-(--teinte)/40 p-6">
+              {[
+                ["l'IA a fait", etude.ia.fait],
+                ["j'ai décidé", etude.ia.decide],
+                ["corrigé en route", etude.ia.corrige],
+              ].map(([terme, texte]) => (
+                <div key={terme}>
+                  <dt className="font-mono text-[13px] text-(--teinte)">{terme}</dt>
+                  <dd className="mt-1">{texte}</dd>
+                </div>
+              ))}
+            </dl>
+          </Bloc>
+        )}
         <Bloc label="résultat">
           <ul className="flex flex-col gap-3">
             {etude.resultats.map((r) => (

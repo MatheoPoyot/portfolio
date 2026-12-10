@@ -80,7 +80,8 @@ export default function CV() {
             </Rubrique>
 
             <Rubrique titre="Projets">
-              {PROJETS.filter((p) => p.slug !== "enasis").map((p) => (
+              {/* Six projets au plus : au-delà, la feuille A4 déborde et le bas est coupé à l'impression. */}
+              {PROJETS.filter((p) => p.slug !== "enasis").slice(0, 6).map((p) => (
                 <div key={p.slug} className="break-inside-avoid">
                   <p className="flex flex-wrap justify-between gap-x-3">
                     <strong className="font-semibold">{p.titre}</strong>

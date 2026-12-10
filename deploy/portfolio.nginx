@@ -3,8 +3,6 @@
 # puis HTTPS : sudo certbot --nginx -d matheopoyot.fr -d www.matheopoyot.fr (Certbot ajoute le 443 et les redirections).
 
 server {
-  listen 80;
-  listen [::]:80;
   server_name matheopoyot.fr;
 
   root /var/www/portfolio;
@@ -35,12 +33,55 @@ server {
   }
 
   error_page 404 /404.html;
+
+    listen [::]:443 ssl; # managed by Certbot
+    listen 443 ssl; # managed by Certbot
+    ssl_certificate /etc/letsencrypt/live/matheopoyot.fr/fullchain.pem; # managed by Certbot
+    ssl_certificate_key /etc/letsencrypt/live/matheopoyot.fr/privkey.pem; # managed by Certbot
+    include /etc/letsencrypt/options-ssl-nginx.conf; # managed by Certbot
+    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem; # managed by Certbot
+
 }
 
 server {
-  listen 80;
-  listen [::]:80;
   server_name www.matheopoyot.fr;
   server_tokens off;
   return 301 $scheme://matheopoyot.fr$request_uri;
+
+    listen [::]:443 ssl; # managed by Certbot
+    listen 443 ssl; # managed by Certbot
+    ssl_certificate /etc/letsencrypt/live/matheopoyot.fr/fullchain.pem; # managed by Certbot
+    ssl_certificate_key /etc/letsencrypt/live/matheopoyot.fr/privkey.pem; # managed by Certbot
+    include /etc/letsencrypt/options-ssl-nginx.conf; # managed by Certbot
+    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem; # managed by Certbot
+
+}
+
+
+server {
+    if ($host = matheopoyot.fr) {
+        return 301 https://$host$request_uri;
+    } # managed by Certbot
+
+
+  listen 80;
+  listen [::]:80;
+  server_name matheopoyot.fr;
+    return 404; # managed by Certbot
+
+
+}
+
+server {
+    if ($host = www.matheopoyot.fr) {
+        return 301 https://$host$request_uri;
+    } # managed by Certbot
+
+
+  listen 80;
+  listen [::]:80;
+  server_name www.matheopoyot.fr;
+    return 404; # managed by Certbot
+
+
 }

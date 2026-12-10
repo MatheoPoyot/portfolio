@@ -41,14 +41,14 @@ export default function CV() {
           <p className="text-[13pt] font-medium">
             Développeur web full stack · <span className={VERT}>disponible pour un CDI ou un CDD dès 2027</span>
           </p>
-          <p className="flex flex-wrap gap-x-3 font-mono text-[8pt] text-black/70">
+          <p className="flex flex-wrap items-center gap-x-3 font-mono text-[8pt] text-black/70">
             <span>Troyes</span>
             {LIENS.map((l) => (
-              <a key={l.href} href={l.href} className="underline-offset-2 hover:underline">
+              <a key={l.href} href={l.href} className="inline-flex min-h-6 items-center underline-offset-2 hover:underline print:min-h-0">
                 {l.href.replace(/^mailto:|^https:\/\/(www\.)?/, "")}
               </a>
             ))}
-            <a href="https://matheopoyot.fr" className="underline-offset-2 hover:underline">
+            <a href="https://matheopoyot.fr" className="inline-flex min-h-6 items-center underline-offset-2 hover:underline print:min-h-0">
               matheopoyot.fr
             </a>
             <span>Permis B, véhiculé</span>

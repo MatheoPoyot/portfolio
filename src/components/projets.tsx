@@ -23,9 +23,23 @@ export function Visuel({ projet }: { projet: Projet }) {
       </div>
     );
   }
+  // Cadre de navigateur : le haut de la capture touche la barre, pas le bord de la carte.
+  // Au survol c'est le cadre entier qui grandit, l'image n'est jamais rognée.
   return (
-    <div className="overflow-hidden rounded-lg">
-      <Image src={v.src} alt={alt} width={1440} height={900} className="aspect-[16/10] w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]" />
+    <div className="overflow-hidden rounded-lg bg-[#16181D] shadow-[0_12px_32px_rgb(0_0_0/0.25)] transition-transform duration-500 group-hover:-translate-y-1 group-hover:scale-[1.015]">
+      <div aria-hidden="true" className="grid h-7 grid-cols-[1fr_auto_1fr] items-center px-3">
+        <span className="flex gap-1.5">
+          <span className="size-2.5 rounded-full bg-white/25" />
+          <span className="size-2.5 rounded-full bg-white/25" />
+          <span className="size-2.5 rounded-full bg-white/25" />
+        </span>
+        {projet.demo && (
+          <span className="rounded-md bg-white/10 px-3 py-0.5 font-mono text-[11px] text-white/70">
+            {projet.demo.replace("https://", "")}
+          </span>
+        )}
+      </div>
+      <Image src={v.src} alt={alt} width={1440} height={900} className="block aspect-[16/10] w-full object-cover object-top" />
     </div>
   );
 }

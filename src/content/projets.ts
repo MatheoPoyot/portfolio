@@ -5,7 +5,7 @@ export type Etude = {
   outils: string[];
   defi: { titre: string; texte: string };
   /** Encadré « Part de l'IA » : ce qu'elle a fait, ce que j'ai décidé, ce qui a été corrigé en route. */
-  ia: { fait: string; decide: string; corrige: string };
+  ia?: { fait: string; decide: string; corrige: string };
   resultats: string[];
 };
 
@@ -27,6 +27,55 @@ export type Projet = {
 };
 
 export const PROJETS: Projet[] = [
+  {
+    slug: "champagne",
+    titre: "Maison Lorsange",
+    annee: "2026",
+    cadre: "perso · e-commerce · IA",
+    resume:
+      "Le site d'une maison de champagne fictive : bouteille en 3D, récit au scroll, boutique avec paiement simulé, visites de cave, back-office, en 4 langues. Une API à clés et un serveur MCP permettent de gérer la boutique depuis Claude.",
+    stack: ["Next.js", "PostgreSQL", "Three.js", "MCP"],
+    couleurs: { fond: "#B08D57", texte: "#14110B", teinte: "#D4B47C" },
+    visuel: { src: "/projets/champagne.webp", format: "ordi" },
+    demo: "https://champagne.matheopoyot.fr",
+    code: "https://github.com/MatheoPoyot/champagne",
+    etude: {
+      contexte:
+        "Une maison de champagne inventée, pour montrer un site haut de gamme complet : vitrine, boutique, réservation de visites, comptes clients et back-office. Elle s'ouvre ensuite aux assistants IA, qui peuvent gérer la boutique en langage naturel.",
+      role: "Seul sur le projet.",
+      outils: [
+        "Next.js 16",
+        "TypeScript",
+        "Tailwind",
+        "Drizzle",
+        "PostgreSQL",
+        "Better Auth",
+        "next-intl",
+        "React Three Fiber",
+        "GSAP",
+        "Blender",
+        "SDK MCP",
+      ],
+      defi: {
+        titre: "Ouvrir la boutique à une IA, sans lui donner la base",
+        texte:
+          "Le serveur MCP ne touche jamais la base de données : chaque outil appelle l'API REST avec la clé du client. Chaque clé a ses droits (lecture ou administration), sa limite de débit et son journal, consultable dans le back-office.",
+      },
+      ia: {
+        fait: "Claude a écrit le site en sept phases, à partir d'un cahier des charges que j'avais rédigé. La bouteille est modélisée dans Blender par script.",
+        decide:
+          "Pas de vrai paiement : un tunnel de commande simulé. Le nom Maison Lorsange, la validation de chaque phase avant la suivante, et une identité en noir avec une touche d'or.",
+        corrige:
+          "J'ai fait refaire la bouteille deux fois, jugée pas assez premium puis trop artificielle, jusqu'aux bouteilles photoréalistes. J'ai aussi fait retirer un clignotement au chargement et redonner de la couleur à un site que je trouvais fade.",
+      },
+      resultats: [
+        "4 langues, dont le japonais",
+        "Aucune violation axe-core sur 19 pages, sur ordinateur et téléphone",
+        "Accessibilité 100 sur Lighthouse mobile, sur toutes les pages testées",
+        "Serveur MCP à 7 outils (stock, commandes, promotions…)",
+      ],
+    },
+  },
   {
     slug: "kaboom",
     titre: "Kaboom",
@@ -178,7 +227,9 @@ export const PROJETS: Projet[] = [
       "Des jeux d'ambiance sans alcool pour les soirées entre potes : un seul téléphone qu'on se passe, ou chacun le sien avec un code de salle. Un joueur qui perd le réseau retrouve sa place.",
     stack: ["Node.js", "Socket.IO", "React", "Vite"],
     couleurs: { fond: "#F472B6", texte: "#1A1033", teinte: "#F472B6" },
-    visuel: { src: "/projets/games.webp", format: "mobile", fondMobile: "#0E1022" },
+    visuel: { src: "/projets/games.webp", format: "ordi" },
+    demo: "https://games.matheopoyot.fr",
+    code: "https://github.com/MatheoPoyot/games",
     etude: {
       contexte:
         "Des jeux d'ambiance pour nos soirées entre potes, sans alcool : on compte des points, avec un classement sur toute la soirée. On joue sur un seul téléphone qu'on se passe, ou chacun sur le sien.",
@@ -196,6 +247,35 @@ export const PROJETS: Projet[] = [
           "En jouant, j'ai repéré un contraste trop faible et une étape inutile : avec une seule catégorie choisie, Quitte ou Double proposait encore de choisir entre deux. J'ai aussi fait faire une vérification de sécurité par un second modèle, puis corriger ce qu'il a relevé.",
       },
       resultats: ["15 jeux", "400 questions de culture générale dans Quitte ou Double", "Mode un seul téléphone utilisable hors ligne"],
+    },
+  },
+  {
+    slug: "simon-arcade",
+    titre: "Simon Arcade",
+    annee: "2026",
+    cadre: "BUT MMI · jeu d'arcade",
+    resume:
+      "Le Simon revisité en arcade néon, pour la borne du couloir MMI. La roue tourne et échange ses couleurs pendant qu'on joue, et les spectateurs peuvent la saboter en direct depuis le site.",
+    stack: ["Unity", "C#", "Node.js", "WebSocket"],
+    couleurs: { fond: "#16163A", texte: "#5CE1FF", teinte: "#5CE1FF" },
+    visuel: { src: "/projets/simon-arcade.webp", format: "ordi" },
+    demo: "https://simon.matheopoyot.fr",
+    code: "https://github.com/MatheoPoyot/simon-arcade",
+    etude: {
+      contexte:
+        "Un jeu pour la borne d'arcade du couloir MMI, au joystick : mémoriser une séquence de couleurs, puis la reproduire. Un site compagnon présente le jeu, publie les scores et laisse les spectateurs perturber la partie.",
+      role: "Seul sur le projet : le jeu et le site.",
+      outils: ["Unity 6", "C#", "WebGL", "Node.js", "Express", "WebSocket", "SQLite"],
+      defi: {
+        titre: "Relier la borne aux spectateurs",
+        texte:
+          "La borne et la page Live sont reliées par WebSocket. Les sabotages (rotation, échange, chrono réduit, écran noir) puisent dans une jauge d'énergie partagée, avec des temps de recharge, pour que la partie reste jouable.",
+      },
+      resultats: [
+        "Un mode principal évolutif, 4 modes à modificateurs et un duo à deux joueurs",
+        "4 sabotages en direct depuis le site",
+        "Records synchronisés entre la borne et le site",
+      ],
     },
   },
 ];

@@ -11,7 +11,6 @@
 
   --animate-rise: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   --animate-beacon: beacon 2s infinite;
-  --animate-marquee: marquee 32s linear infinite;
   --animate-caret: caret 1s steps(1) infinite;
 
   @keyframes rise {
@@ -27,11 +26,6 @@
     }
     50% {
       box-shadow: 0 0 0 8px rgb(0 255 119 / 0);
-    }
-  }
-  @keyframes marquee {
-    to {
-      transform: translateX(-50%);
     }
   }
   @keyframes caret {
@@ -58,6 +52,18 @@
 body {
   background: var(--color-ink);
   color: #fff;
+}
+
+/* Page /cv : une feuille A4 sans marge, le fond noir du site n'est pas imprimé. */
+@page {
+  size: A4;
+  margin: 0;
+}
+
+@media print {
+  body {
+    background: #fff;
+  }
 }
 
 ::selection {

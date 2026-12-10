@@ -1,12 +1,67 @@
-import fs from "node:fs";
-import path from "node:path";
-import Image from "next/image";
 import { APropos, Competences, Contact, Methode, Parcours } from "@/components/accueil";
 import { Projets } from "@/components/projets";
-import { Ticker } from "@/components/ticker";
+import { Etiquette } from "@/components/accueil";
+import { Terminal } from "@/components/terminal";
 
-// Checked at build time (static export): drop public/photo.jpg and rebuild to show the portrait.
-const hasPhoto = fs.existsSync(path.join(process.cwd(), "public/photo.jpg"));
+// Carte « profil » du hero, à la place d'une photo : un objet TypeScript coloré.
+const PROFIL: [string, string | string[]][] = [
+  ["role", "full stack"],
+  ["ville", "Troyes"],
+  ["formation", "BUT MMI"],
+  ["alternance", "SDIS de la Marne"],
+  ["stack", ["Next.js", "Node.js", "Symfony", "PostgreSQL"]],
+  ["methode", ["comprendre", "vérifier", "décider"]],
+  ["dispo", "CDI / CDD · 2027"],
+];
+
+const Chaine = ({ v }: { v: string }) => <span className="text-accent-soft">&quot;{v}&quot;</span>;
+
+function CarteProfil() {
+  return (
+    <figure className="flex-[1_1_300px] max-w-[380px] animate-rise overflow-hidden rounded-2xl border border-line bg-[#0B0D10] [animation-delay:400ms]">
+      <div aria-hidden="true" className="flex items-center gap-1.5 border-b border-line px-4 py-3">
+        <span className="size-2.5 rounded-full bg-white/25" />
+        <span className="size-2.5 rounded-full bg-white/25" />
+        <span className="size-2.5 rounded-full bg-white/25" />
+        <span className="ml-3 font-mono text-[12px] text-muted">matheo.ts</span>
+      </div>
+      <pre className="p-5 font-mono text-[13px] leading-relaxed text-white/70 max-[359px]:text-[11px]">
+        <code>
+          <span className="text-accent">const</span> <span className="text-white">matheo</span> = {"{"}
+          {"\n"}
+          {PROFIL.map(([cle, v]) => (
+            <span key={cle}>
+              {"  "}
+              {cle}:{" "}
+              {typeof v === "string" ? (
+                <Chaine v={v} />
+              ) : (
+                <>
+                  [{"\n"}
+                  {[0, 2].map((i) => (
+                    <span key={i}>
+                      {"    "}
+                      {v.slice(i, i + 2).map((x, j) => (
+                        <span key={x}>
+                          {j > 0 && " "}
+                          <Chaine v={x} />,
+                        </span>
+                      ))}
+                      {"\n"}
+                    </span>
+                  ))}
+                  {"  "}]
+                </>
+              )}
+              ,{"\n"}
+            </span>
+          ))}
+          {"};"}
+        </code>
+      </pre>
+    </figure>
+  );
+}
 
 export default function Home() {
   return (
@@ -48,30 +103,23 @@ export default function Home() {
           </div>
         </div>
 
-        <figure className="flex max-w-[340px] flex-[1_1_260px] animate-rise flex-col gap-2.5 [animation-delay:400ms]">
-          {hasPhoto ? (
-            <>
-              <Image
-                src="/photo.jpg"
-                alt="Portrait de Mathéo Poyot"
-                width={680}
-                height={850}
-                priority
-                className="aspect-[4/5] w-full rounded-2xl object-cover grayscale transition-[filter] duration-700 hover:grayscale-0"
-              />
-              <figcaption className="hidden font-mono text-xs text-muted [@media(hover:hover)]:block">
-                {"// survoler : la photo reprend ses couleurs"}
-              </figcaption>
-            </>
-          ) : (
-            <div className="grid aspect-[4/5] w-full place-items-center rounded-2xl bg-line font-mono text-xs text-muted">
-              [photo à venir]
-            </div>
-          )}
-        </figure>
+        <CarteProfil />
       </section>
 
-      <Ticker />
+      <section className="border-y border-line">
+        <div className="mx-auto grid max-w-[1200px] items-center gap-8 px-6 py-16 md:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)]">
+          <div className="flex flex-col gap-3">
+            <Etiquette>ma boucle de travail</Etiquette>
+            <p className="text-[clamp(1.75rem,3vw,2.25rem)] leading-tight font-medium tracking-[-0.02em]">
+              L&apos;IA propose. <span className="text-accent">Je relis, je teste, je mesure.</span>
+            </p>
+            <p className="text-[15px] leading-relaxed text-muted">
+              Chaque modification passe par la même boucle avant d&apos;être mise en ligne.
+            </p>
+          </div>
+          <Terminal />
+        </div>
+      </section>
       <Projets />
       <Methode />
       <Competences />

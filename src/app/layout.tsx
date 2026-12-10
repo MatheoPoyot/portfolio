@@ -67,7 +67,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {/* Lighthouse 12.6 mobile, 27/11/2026. Performance ajoutée une fois mesurée en ligne (lot 6). */}
           <p className="flex flex-wrap justify-between gap-x-6 gap-y-2">
             <span>
-              qualité mesurée · lighthouse mobile : accessibilité <span className="text-accent">100</span> · bonnes
+              qualité mesurée · lighthouse mobile : performance <span className="text-accent">94</span> · accessibilité{" "}
+              <span className="text-accent">100</span> · bonnes
               pratiques <span className="text-accent">100</span> · seo <span className="text-accent">100</span>
             </span>
             <a href="https://github.com/MatheoPoyot/portfolio" className="inline-flex min-h-11 items-center text-accent hover:text-accent-soft sm:min-h-0">

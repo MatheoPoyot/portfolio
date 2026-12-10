@@ -1,0 +1,87 @@
+# /etc/nginx/sites-available/portfolio : site statique (next build -> out/), copié dans /var/www/portfolio.
+#   ln -s /etc/nginx/sites-available/portfolio /etc/nginx/sites-enabled/ && sudo nginx -t && sudo systemctl reload nginx
+# puis HTTPS : sudo certbot --nginx -d matheopoyot.fr -d www.matheopoyot.fr (Certbot ajoute le 443 et les redirections).
+
+server {
+  server_name matheopoyot.fr;
+
+  root /var/www/portfolio;
+  index index.html;
+  server_tokens off;
+
+  gzip on;
+  gzip_types text/css application/javascript application/json image/svg+xml text/plain;
+
+  # Un add_header dans un bloc location efface ceux du serveur : on les répète dans chaque location.
+  add_header Strict-Transport-Security "max-age=63072000" always;
+  add_header X-Content-Type-Options nosniff always;
+  add_header Referrer-Policy strict-origin-when-cross-origin always;
+  add_header X-Frame-Options DENY always;
+
+  # Fichiers de Next.js : leur nom change à chaque build, ils restent un an en cache.
+  location /_next/static/ {
+    expires 1y;
+    access_log off;
+    add_header Cache-Control "public, immutable" always;
+    add_header Strict-Transport-Security "max-age=63072000" always;
+    add_header X-Content-Type-Options nosniff always;
+  }
+
+  location / {
+    # trailingSlash: true -> chaque page est un dossier avec son index.html.
+    try_files $uri $uri/ =404;
+  }
+
+  error_page 404 /404.html;
+
+    listen [::]:443 ssl; # managed by Certbot
+    listen 443 ssl; # managed by Certbot
+    ssl_certificate /etc/letsencrypt/live/matheopoyot.fr/fullchain.pem; # managed by Certbot
+    ssl_certificate_key /etc/letsencrypt/live/matheopoyot.fr/privkey.pem; # managed by Certbot
+    include /etc/letsencrypt/options-ssl-nginx.conf; # managed by Certbot
+    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem; # managed by Certbot
+
+}
+
+server {
+  server_name www.matheopoyot.fr;
+  server_tokens off;
+  return 301 $scheme://matheopoyot.fr$request_uri;
+
+    listen [::]:443 ssl; # managed by Certbot
+    listen 443 ssl; # managed by Certbot
+    ssl_certificate /etc/letsencrypt/live/matheopoyot.fr/fullchain.pem; # managed by Certbot
+    ssl_certificate_key /etc/letsencrypt/live/matheopoyot.fr/privkey.pem; # managed by Certbot
+    include /etc/letsencrypt/options-ssl-nginx.conf; # managed by Certbot
+    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem; # managed by Certbot
+
+}
+
+
+server {
+    if ($host = matheopoyot.fr) {
+        return 301 https://$host$request_uri;
+    } # managed by Certbot
+
+
+  listen 80;
+  listen [::]:80;
+  server_name matheopoyot.fr;
+    return 404; # managed by Certbot
+
+
+}
+
+server {
+    if ($host = www.matheopoyot.fr) {
+        return 301 https://$host$request_uri;
+    } # managed by Certbot
+
+
+  listen 80;
+  listen [::]:80;
+  server_name www.matheopoyot.fr;
+    return 404; # managed by Certbot
+
+
+}

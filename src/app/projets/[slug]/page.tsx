@@ -39,7 +39,7 @@ export default async function EtudeDeCas({ params }: PageProps<"/projets/[slug]"
   const etude = projet.etude!;
   const suivant = AVEC_ETUDE[(index + 1) % AVEC_ETUDE.length];
   const liens = [
-    projet.demo && { href: projet.demo, label: "voir le site" },
+    projet.demo && { href: projet.demo, label: projet.demoLabel ?? "voir le site" },
     projet.code && { href: projet.code, label: "voir le code" },
   ].filter((l): l is { href: string; label: string } => Boolean(l));
 

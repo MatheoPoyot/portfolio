@@ -77,6 +77,41 @@ export const PROJETS: Projet[] = [
     },
   },
   {
+    slug: "latent",
+    titre: "Latent",
+    annee: "2026",
+    cadre: "perso · appli Android",
+    resume:
+      "Une appli Android qui simule la photo argentique : 15 pellicules créées pour l'app, rendues en direct dans le viseur. Chaque photo reste modifiable, et un mode appareil jetable fait attendre le développement au « labo ».",
+    stack: ["React Native", "Expo", "Skia", "TypeScript"],
+    couleurs: { fond: "#24190F", texte: "#F5B041", teinte: "#F5B041" },
+    code: "https://github.com/MatheoPoyot/latent",
+    etude: {
+      contexte:
+        "Retrouver le rendu et le plaisir de l'argentique sur un téléphone, sans compte ni abonnement. Le rendu de la pellicule s'affiche en direct dans le viseur, et la photo d'origine n'est jamais modifiée.",
+      role: "Seul sur le projet. C'est ma première appli mobile.",
+      outils: ["Expo SDK 58", "React Native", "TypeScript", "Expo Router", "VisionCamera", "Skia", "Reanimated", "i18next", "Jest"],
+      defi: {
+        titre: "Un rendu argentique en direct, à 30 images par seconde",
+        texte:
+          "Chaque image du viseur passe par un shader GPU : LUT 3D de la pellicule, grain, halo et vignettage. Une photo, c'est l'original plus une « recette » JSON : on peut changer de pellicule ou de réglages après coup, puis exporter en pleine résolution.",
+      },
+      ia: {
+        fait: "Claude a écrit le code par étapes, à partir d'un cahier des charges que j'avais rédigé, ainsi que le générateur qui fabrique les LUT des pellicules. Chaque étape a été validée sur mon téléphone avant la suivante.",
+        decide:
+          "Le nom Latent et l'interface, choisie parmi quatre propositions. Aucune marque de pellicule ni LUT commerciale, et ni compte, ni publicité, ni statistiques : les photos restent sur le téléphone.",
+        corrige:
+          "Les essais sur le téléphone ont fait corriger le viseur, bridé à 30 images par seconde en faible lumière, l'orientation des photos et des curseurs qui sautaient quand on les glissait vite.",
+      },
+      resultats: [
+        "15 pellicules créées pour l'app, sans LUT commerciale",
+        "Viseur en direct à 30 images par seconde",
+        "Mode jetable : 24, 27 ou 36 poses, développement au « labo » puis planche contact",
+        "Français et anglais, lecteur d'écran pris en charge",
+      ],
+    },
+  },
+  {
     slug: "kaboom",
     titre: "Kaboom",
     annee: "2026",

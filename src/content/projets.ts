@@ -21,6 +21,8 @@ export type Projet = {
   couleurs: { fond: string; texte: string; teinte: string };
   visuel?: { src: string; format: "ordi" | "mobile"; fondMobile?: string };
   demo?: string;
+  /** Texte du bouton démo de l'étude de cas, « voir le site » par défaut. */
+  demoLabel?: string;
   code?: string;
   /** Sans étude, la carte n'est pas cliquable. */
   etude?: Etude;
@@ -85,6 +87,8 @@ export const PROJETS: Projet[] = [
       "Une appli Android qui simule la photo argentique : 15 pellicules créées pour l'app, rendues en direct dans le viseur. Chaque photo reste modifiable, et un mode appareil jetable fait attendre le développement au « labo ».",
     stack: ["React Native", "Expo", "Skia", "TypeScript"],
     couleurs: { fond: "#24190F", texte: "#F5B041", teinte: "#F5B041" },
+    demo: "https://github.com/MatheoPoyot/latent/releases/tag/v1.0.0",
+    demoLabel: "télécharger l'APK",
     code: "https://github.com/MatheoPoyot/latent",
     etude: {
       contexte:

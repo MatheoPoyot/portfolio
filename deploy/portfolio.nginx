@@ -32,6 +32,11 @@ server {
     try_files $uri $uri/ =404;
   }
 
+  # Images d'aperçu (LinkedIn, messageries) générées sans extension : sans ça, nginx les sert en binaire.
+  location ~ /opengraph-image$ {
+    default_type image/png;
+  }
+
   error_page 404 /404.html;
 
     listen [::]:443 ssl; # managed by Certbot

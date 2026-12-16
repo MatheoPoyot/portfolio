@@ -1,14 +1,15 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { COMPETENCES, LIENS, PARCOURS, PRINCIPES } from "@/components/accueil";
 import { PrintButton } from "@/components/print-button";
 import { PROJETS } from "@/content/projets";
+import { metaPage } from "@/content/seo";
 
-export const metadata: Metadata = {
-  title: "CV · Mathéo Poyot, développeur web full stack",
-  description: "CV de Mathéo Poyot, généré à partir du contenu du portfolio. Imprimable en PDF au format A4.",
-};
+export const metadata = metaPage(
+  "/cv/",
+  "CV · Mathéo Poyot, développeur web full stack",
+  "CV de Mathéo Poyot, développeur web full stack à Troyes : expérience, projets, compétences et formation. Imprimable en PDF au format A4.",
+);
 
 // Vert foncé : le #00FF77 du site est illisible sur du blanc (contraste 1,3:1), celui-ci passe à 5,6:1.
 const VERT = "text-[#04773A]";

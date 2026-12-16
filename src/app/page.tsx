@@ -2,6 +2,20 @@ import { APropos, Competences, Contact, Methode, Parcours } from "@/components/a
 import { Projets } from "@/components/projets";
 import { Etiquette } from "@/components/accueil";
 import { Terminal } from "@/components/terminal";
+import { jsonLd, metaPage, PERSONNE, SITE } from "@/content/seo";
+
+export const metadata = metaPage(
+  "/",
+  "Mathéo Poyot · Développeur web full stack à Troyes",
+  "Développeur web full stack en alternance au SDIS de la Marne, en 3e année de BUT MMI à Troyes. Disponible pour un CDI ou un CDD dès 2027.",
+);
+
+const PROFIL_LD = jsonLd({
+  "@type": "ProfilePage",
+  url: `${SITE}/`,
+  mainEntity: PERSONNE,
+  isPartOf: { "@type": "WebSite", name: "Mathéo Poyot", url: `${SITE}/`, inLanguage: "fr" },
+});
 
 // Carte « profil » du hero, à la place d'une photo : un objet TypeScript coloré.
 const PROFIL: [string, string | string[]][] = [
@@ -66,6 +80,7 @@ function CarteProfil() {
 export default function Home() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={PROFIL_LD} />
       <div className="mx-auto flex max-w-[1200px] flex-wrap justify-between gap-4 px-6 pt-4 font-mono text-xs text-muted">
         <span>{"// troyes, france"}</span>
         <span className="flex items-center gap-2">

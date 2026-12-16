@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import type { CSSProperties, ReactNode } from "react";
 import { Fleche, Visuel } from "@/components/projets";
 import { PROJETS } from "@/content/projets";
+import { jsonLd, metaPage, PERSONNE, SITE } from "@/content/seo";
 
 const AVEC_ETUDE = PROJETS.filter((p) => p.etude);
 
@@ -16,7 +17,13 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/projets/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const projet = AVEC_ETUDE.find((p) => p.slug === slug);
-  return projet ? { title: `${projet.titre} · étude de cas · Mathéo Poyot`, description: projet.resume } : {};
+  if (!projet) return {};
+  return metaPage(
+    `/projets/${slug}/`,
+    `${projet.seo?.titre ?? `${projet.titre} · étude de cas`} · Mathéo Poyot`,
+    projet.seo?.description ?? projet.resume,
+    `/projets/${slug}/opengraph-image`,
+  );
 }
 
 function Bloc({ label, children }: { label: string; children: ReactNode }) {
@@ -56,6 +63,20 @@ export default async function EtudeDeCas({ params }: PageProps<"/projets/[slug]"
         } as CSSProperties
       }
     >
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={jsonLd({
+          "@type": "CreativeWork",
+          name: projet.titre,
+          description: projet.resume,
+          url: `${SITE}/projets/${projet.slug}/`,
+          dateCreated: projet.annee,
+          inLanguage: "fr",
+          keywords: etude.outils.join(", "),
+          author: PERSONNE,
+          sameAs: liens.map((l) => l.href),
+        })}
+      />
       <Link href="/#projets" className="inline-flex min-h-11 items-center font-mono text-[13px] text-muted transition-colors hover:text-white">
         ← tous les projets
       </Link>

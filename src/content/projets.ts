@@ -26,12 +26,19 @@ export type Projet = {
   code?: string;
   /** Sans étude, la carte n'est pas cliquable. */
   etude?: Etude;
+  /** Titre (avant « · Mathéo Poyot ») et description de la page d'étude pour Google : environ 60 et 155 caractères. */
+  seo?: { titre: string; description: string };
 };
 
 export const PROJETS: Projet[] = [
   {
     slug: "champagne",
     titre: "Maison Lorsange",
+    seo: {
+      titre: "Maison Lorsange : e-commerce Next.js et MCP",
+      description:
+        "Étude de cas : le site et la boutique d'une maison de champagne fictive, en Next.js et PostgreSQL. Bouteille 3D, 4 langues, API à clés et serveur MCP.",
+    },
     annee: "2026",
     cadre: "perso · e-commerce · IA",
     resume:
@@ -81,6 +88,11 @@ export const PROJETS: Projet[] = [
   {
     slug: "latent",
     titre: "Latent",
+    seo: {
+      titre: "Latent : appli Android de photo argentique",
+      description:
+        "Étude de cas : une appli Android qui simule la pellicule en direct dans le viseur, avec Expo, React Native et un shader Skia. 15 pellicules, mode jetable.",
+    },
     annee: "2026",
     cadre: "perso · appli Android",
     resume:
@@ -118,6 +130,11 @@ export const PROJETS: Projet[] = [
   {
     slug: "kaboom",
     titre: "Kaboom",
+    seo: {
+      titre: "Kaboom : quiz en direct en Node.js",
+      description:
+        "Étude de cas : un quiz en direct gratuit pour une centaine de joueurs sur téléphone, en Node.js, Socket.IO, React et PostgreSQL, avec 33 tests automatisés.",
+    },
     annee: "2026",
     cadre: "perso · temps réel",
     resume:
@@ -155,6 +172,11 @@ export const PROJETS: Projet[] = [
   {
     slug: "seconde-classe",
     titre: "Seconde Classe",
+    seo: {
+      titre: "Seconde Classe : annonces scolaires en Node.js",
+      description:
+        "Étude de cas : un site où les parents donnent ou revendent les fournitures scolaires, en Node.js et PostgreSQL, avec messagerie, modération et sécurité relue.",
+    },
     annee: "2026",
     cadre: "perso · full stack",
     resume:
@@ -200,6 +222,11 @@ export const PROJETS: Projet[] = [
   {
     slug: "unifolio",
     titre: "UniFolio",
+    seo: {
+      titre: "UniFolio : API Symfony, product owner",
+      description:
+        "Étude de cas : la refonte du portfolio de compétences des étudiants de l'IUT de Troyes, en équipe de trois. Product owner et développeur de l'API Symfony.",
+    },
     annee: "2026",
     cadre: "SAÉ · back-end et PO",
     resume:
@@ -230,6 +257,11 @@ export const PROJETS: Projet[] = [
   {
     slug: "restaurant-cms",
     titre: "Restaurant CMS",
+    seo: {
+      titre: "Restaurant CMS : multi-restaurants en Next.js",
+      description:
+        "Étude de cas : un CMS où chaque restaurant gère sa carte, ses réservations et son site en cinq langues, avec Payload, Next.js et PostgreSQL.",
+    },
     annee: "2026",
     cadre: "perso · full stack",
     resume:
@@ -260,6 +292,11 @@ export const PROJETS: Projet[] = [
   {
     slug: "games",
     titre: "Games",
+    seo: {
+      titre: "Games : jeux d'ambiance multijoueur",
+      description:
+        "Étude de cas : des jeux d'ambiance sans alcool pour les soirées entre amis, sur un seul téléphone ou chacun le sien, avec reconnexion et mode hors ligne.",
+    },
     annee: "2026",
     cadre: "perso · temps réel",
     resume:
@@ -291,6 +328,11 @@ export const PROJETS: Projet[] = [
   {
     slug: "simon-arcade",
     titre: "Simon Arcade",
+    seo: {
+      titre: "Simon Arcade : jeu d'arcade Unity et web",
+      description:
+        "Étude de cas : un Simon néon pour la borne d'arcade du BUT MMI, en Unity, avec un site Node.js où les spectateurs sabotent la partie en direct.",
+    },
     annee: "2026",
     cadre: "BUT MMI · jeu d'arcade",
     resume:

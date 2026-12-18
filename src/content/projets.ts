@@ -128,6 +128,54 @@ export const PROJETS: Projet[] = [
     },
   },
   {
+    slug: "traque",
+    titre: "TRAQUE",
+    seo: {
+      titre: "TRAQUE : cache-cache GPS en temps réel",
+      description:
+        "Étude de cas : un cache-cache géant en extérieur, joué sur téléphone avec le GPS. Appli installable en React, serveur Fastify et Socket.IO, 109 tests.",
+    },
+    annee: "2026",
+    cadre: "perso · temps réel · PWA",
+    resume:
+      "Un cache-cache géant en extérieur, joué entre amis avec le GPS du téléphone. Chasseurs et fuyards, pings, zone qui rétrécit, radio d'équipe et notifications. Gratuit, sans compte, avec une démo contre des bots.",
+    stack: ["React", "Fastify", "Socket.IO", "PostgreSQL"],
+    couleurs: { fond: "#FF2E1F", texte: "#0B0B0F", teinte: "#FF2E1F" },
+    visuel: { src: "/projets/traque.webp", format: "mobile", fondMobile: "#EEF0F3" },
+    demo: "https://traque.matheopoyot.fr",
+    demoLabel: "jouer",
+    code: "https://github.com/MatheoPoyot/traque",
+    etude: {
+      contexte:
+        "Un jeu de cache-cache grandeur nature, à lancer entre amis dans un parc ou un quartier. Chaque téléphone sert de radar : les chasseurs traquent les fuyards à l'aide de pings, dans une zone qui rétrécit au fil de la manche.",
+      role: "Seul sur le projet : règles du jeu, design, développement et mise en ligne.",
+      outils: [
+        "TypeScript",
+        "React",
+        "Vite",
+        "Leaflet",
+        "Fastify",
+        "Socket.IO",
+        "Zod",
+        "Drizzle",
+        "PostgreSQL",
+        "Web Push",
+        "Playwright",
+      ],
+      defi: {
+        titre: "Impossible de tricher, même en fouillant le navigateur",
+        texte:
+          "Le serveur décide de tout et filtre les positions avant de les envoyer : un fuyard ne reçoit jamais celle des chasseurs, et un chasseur ne voit un fuyard qu'au moment d'un ping ou s'il sort trop longtemps de la zone. Les notifications ne contiennent jamais de position.",
+      },
+      resultats: [
+        "En ligne sur traque.matheopoyot.fr",
+        "98 tests automatisés, plus 11 parties simulées à 4 joueurs dans de vrais navigateurs",
+        "Installable sur Android et iPhone, l'écran reste allumé pendant la manche",
+        "Trajets du replay effacés au bout de 7 jours, aucun compte ni e-mail",
+      ],
+    },
+  },
+  {
     slug: "kaboom",
     titre: "Kaboom",
     seo: {
@@ -184,6 +232,7 @@ export const PROJETS: Projet[] = [
     stack: ["Node.js", "PostgreSQL", "React", "shadcn/ui"],
     couleurs: { fond: "#1F4B43", texte: "#FBF8F0", teinte: "#8FD3B6" },
     visuel: { src: "/projets/seconde-classe.webp", format: "ordi" },
+    demo: "https://seconde-classe.matheopoyot.fr",
     code: "https://github.com/MatheoPoyot/seconde-classe",
     etude: {
       contexte:
@@ -203,6 +252,7 @@ export const PROJETS: Projet[] = [
           "J'ai fait relire le code par un second modèle (Claude Fable) : un audit de sécurité, puis une revue complète. Il a trouvé, par exemple, une limite de connexion contournable et un compte jamais activé qu'un tiers pouvait reprendre. Chaque correction a été relue, et des tests reproduisent les problèmes trouvés.",
       },
       resultats: [
+        "En ligne sur seconde-classe.matheopoyot.fr",
         "Plus de 20 problèmes de sécurité ou de fiabilité corrigés après deux relectures",
         "Photos sans métadonnées, réduites à 1 600 px",
         "Mots de passe en Argon2id",
